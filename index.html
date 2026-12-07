@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Open in the SVACHATA app</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #F3F7F2; color: #1B2440; }
+    main { max-width: 360px; margin: 24px; padding: 28px 24px; background: #fff; border-radius: 20px; text-align: center;
+           box-shadow: 0 6px 24px rgba(12, 131, 31, .10); }
+    h1 { font-size: 22px; margin: 0 0 8px; color: #0E4D2D; }
+    p { font-size: 15px; line-height: 1.5; color: #5B6177; margin: 0 0 20px; }
+    a.btn { display: block; padding: 14px; border-radius: 14px; background: #0C831F; color: #fff; font-weight: 700;
+            font-size: 16px; text-decoration: none; }
+    small { display: block; margin-top: 16px; color: #8A90A2; font-size: 13px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SVACHATA</h1>
+    <p>This link opens in the SVACHATA app.</p>
+    <a class="btn" id="open" href="svachatra://">Open in the app</a>
+    <small>Don't have the app yet? Ask the person who shared this link for the SVACHATA app.</small>
+  </main>
+  <script>
+    // Same path in the app's own link format, e.g. /p/organic-red-onions -> intent://p/organic-red-onions
+    var path = location.pathname.replace(/^\/+/, "") + location.search;
+    document.getElementById("open").href =
+      "intent://" + path + "#Intent;scheme=svachatra;package=in.svachatra.app;end";
+  </script>
+</body>
+</html>
